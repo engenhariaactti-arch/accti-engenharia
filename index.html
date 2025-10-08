@@ -753,37 +753,52 @@
         }
       });
 
-      // 5. Simulação de Envio de Formulário (Substituir por API real)
+      // 5. NOVO: Envio de Formulário via WhatsApp (SUBSTITUÍDO)
       function handleFormSubmit(event) {
-        event.preventDefault();
-        const formMessage = document.getElementById("form-message");
-        const form = event.target;
+        event.preventDefault(); // Impede o envio padrão do formulário
 
-        // Simula o processamento
-        form.classList.add("opacity-50", "pointer-events-none");
-        formMessage.textContent = "Enviando sua solicitação...";
-        formMessage.classList.remove(
-          "hidden",
-          "bg-green-100",
-          "text-green-700",
-          "bg-red-100",
-          "text-red-700"
-        );
+        const form = event.target;
+        // Assume a ordem dos campos: Nome, Email, Telefone, Mensagem
+        const nome = form.elements[0].value;
+        const email = form.elements[1].value;
+        const telefone = form.elements[2].value;
+        const mensagem = form.elements[3].value;
+
+        // 1. Monta a mensagem formatada para o WhatsApp
+        const textoPadrao =
+          "Olá, gostaria de um orçamento para a Actti Engenharia. Seguem meus dados e a descrição do projeto:\n\n";
+        const mensagemFormatada =
+          `${textoPadrao}` +
+          `*Nome/Empresa:* ${nome}\n` +
+          `*E-mail:* ${email}\n` +
+          `*Telefone/WhatsApp:* ${telefone}\n\n` +
+          `*Projeto:* ${mensagem}`;
+
+        // 2. Codifica a mensagem para URL
+        const mensagemCodificada = encodeURIComponent(mensagemFormatada);
+
+        // 3. Constrói a URL do WhatsApp com o número 5511940265917
+        const numeroWhatsApp = "5511940265917";
+        const whatsappUrl = `https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`;
+
+        // 4. Abre o link do WhatsApp em uma nova aba para não sair da página
+        window.open(whatsappUrl, "_blank");
+
+        // Opcional: Feedback visual rápido e limpeza do formulário
+        const formMessage = document.getElementById("form-message");
+        formMessage.textContent = "✅ Redirecionando para o WhatsApp...";
+        formMessage.classList.remove("hidden");
+        formMessage.classList.remove("bg-green-100", "text-green-700");
         formMessage.classList.add("bg-actti-primary/50", "text-actti-dark");
 
         setTimeout(() => {
-          // Sucesso
-          formMessage.textContent =
-            "✅ Solicitação enviada com sucesso! Em breve um de nossos especialistas entrará em contato.";
+          form.reset();
+          formMessage.classList.add("hidden");
           formMessage.classList.remove(
             "bg-actti-primary/50",
             "text-actti-dark"
           );
-          formMessage.classList.add("bg-green-100", "text-green-700");
-
-          form.reset();
-          form.classList.remove("opacity-50", "pointer-events-none");
-        }, 2000);
+        }, 1500);
       }
     </script>
   </body>
