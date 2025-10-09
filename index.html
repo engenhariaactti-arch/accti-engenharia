@@ -19,7 +19,7 @@
               "actti-light": "#e8e8e4",
             },
             fontFamily: {
-              // Usa o nome definido no @font-face abaixo
+              // RESTAURADO: Usa Archivo Variable (Sans-serif)
               sans: ["Archivo Variable", "sans-serif"],
               mono: ["Space Mono", "monospace"],
             },
@@ -28,31 +28,40 @@
       };
     </script>
     <style>
-      /* 1. NOVO BLOCO: CARREGAMENTO DOS ARQUIVOS DE FONTE LOCAIS (@font-face) */
-      /* Archivo Variable (Principal) */
+      /* 1. BLOCO FINAL: CARREGAMENTO DOS ARQUIVOS DE FONTE LOCAIS (@font-face) */
+      /* Incluído 'font-display: swap;' para melhor performance de carregamento */
+
+      /* Archivo Variable (Principal) - RESTAURADO */
       @font-face {
         font-family: "Archivo Variable";
-        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
-        src: url("assets/fonts/Archivo-VariableFont_wdth,wght.ttf")
+        /* CAMINHO CONFIRMADO: assets/fonts/Archivo/ */
+        src: url("assets/fonts/Archivo/Archivo-VariableFont_wdth,wght.ttf")
           format("truetype-variations");
         font-weight: 100 900;
         font-style: normal;
+        font-display: swap; /* Adição para performance */
       }
 
-      /* Space Mono (Monospace/Numérico) */
+      /* Space Mono (Monospace/Numérico) - Regular */
       @font-face {
         font-family: "Space Mono";
-        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
-        src: url("assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+        /* CAMINHO CONFIRMADO: assets/fonts/Space_Mono/ */
+        src: url("assets/fonts/Space_Mono/SpaceMono-Regular.ttf")
+          format("truetype");
         font-weight: 400;
         font-style: normal;
+        font-display: swap; /* Adição para performance */
       }
+
+      /* Space Mono (Monospace/Numérico) - Bold */
       @font-face {
         font-family: "Space Mono";
-        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
-        src: url("assets/fonts/SpaceMono-Bold.ttf") format("truetype");
+        /* CAMINHO CONFIRMADO: assets/fonts/Space_Mono/ */
+        src: url("assets/fonts/Space_Mono/SpaceMono-Bold.ttf")
+          format("truetype");
         font-weight: 700;
         font-style: normal;
+        font-display: swap; /* Adição para performance */
       }
       /* ---------------------------------------------------------------------- */
 
@@ -254,7 +263,7 @@
       <div class="relative z-10 p-4 max-w-4xl mx-auto">
         <p class="text-xl sm:text-2xl text-actti-light font-medium mb-4"></p>
         <h1
-          class="text-5xl sm:text-7xl font-extrabold uppercase mb-6 leading-tight"
+          class="text-5xl sm:text-7xl font-light uppercase mb-6 leading-tight"
         >
           <span class="text-actti-light block">SOMOS</span>
           <span class="text-actti-primary">REALIZADORES.</span>
