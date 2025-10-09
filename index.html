@@ -19,8 +19,9 @@
               "actti-light": "#e8e8e4",
             },
             fontFamily: {
-              // RESTAURADO: Usa Archivo Variable (Sans-serif)
+              // Archivo é o padrão (font-sans)
               sans: ["Archivo Variable", "sans-serif"],
+              // Space Mono é o mono
               mono: ["Space Mono", "monospace"],
             },
           },
@@ -31,7 +32,7 @@
       /* 1. BLOCO FINAL: CARREGAMENTO DOS ARQUIVOS DE FONTE LOCAIS (@font-face) */
       /* Incluído 'font-display: swap;' para melhor performance de carregamento */
 
-      /* Archivo Variable (Principal) - RESTAURADO */
+      /* Archivo Variable (Principal) */
       @font-face {
         font-family: "Archivo Variable";
         /* CAMINHO CONFIRMADO: assets/fonts/Archivo/ */
@@ -65,7 +66,7 @@
       }
       /* ---------------------------------------------------------------------- */
 
-      /* 🎨 NOVAS CORES ACTTI (Mantido) */
+      /* 🎨 CORES ACTTI (Mantido) */
       .bg-actti-primary {
         background-color: #a98f61;
       }
@@ -140,10 +141,10 @@
       }
       #agilidade-highlight {
         background-image: url("assets/images/cinemark.png");
-        background-repeat: no-repeat; /* CORRIGIDO: Não repete a imagem */
+        background-repeat: no-repeat;
         background-attachment: fixed;
-        background-size: cover; /* NOVO: Faz a imagem preencher toda a área */
-        background-position: center; /* NOVO: Centraliza a imagem no container */
+        background-size: cover;
+        background-position: center;
         position: relative;
       }
 
@@ -162,7 +163,7 @@
       }
     </style>
   </head>
-  <body class="bg-actti-light text-actti-dark font-sans">
+  <body class="bg-actti-light text-actti-dark font-sans font-light">
     <header
       id="main-header"
       class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
@@ -263,12 +264,14 @@
       <div class="relative z-10 p-4 max-w-4xl mx-auto">
         <p class="text-xl sm:text-2xl text-actti-light font-medium mb-4"></p>
         <h1
-          class="text-5xl sm:text-7xl font-light uppercase mb-6 leading-tight"
+          class="text-5xl sm:text-7xl font-mono font-light uppercase mb-6 leading-tight"
         >
           <span class="text-actti-light block">SOMOS</span>
           <span class="text-actti-primary">REALIZADORES.</span>
         </h1>
-        <h2 class="text-xl sm:text-3xl font-light text-actti-light mb-10">
+        <h2
+          class="text-xl sm:text-3xl font-mono font-light text-actti-light mb-10"
+        >
           Soluções completas em Obras, Manutenção e Facilities para clientes que
           buscam confiança, bom trabalho e agilidade.
         </h2>
@@ -284,19 +287,25 @@
 
     <section id="quem-somos" class="py-20 sm:py-28">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <h2 class="text-4xl font-bold mb-12 text-center text-actti-dark">
+        <h2
+          class="text-4xl font-mono font-bold mb-12 text-center text-actti-dark"
+        >
           QUEM SOMOS
         </h2>
 
         <div class="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <p class="text-lg mb-6 leading-relaxed text-actti-dark/80">
+            <p
+              class="text-lg mb-6 leading-relaxed text-actti-dark/80 font-light"
+            >
               A Actti Engenharia é uma construtora dedicada a transformar
               projetos em resultado concreto. Atuamos com foco operacional e
               estratégico, entregando obras e serviços com previsibilidade,
               segurança e respeito aos prazos.
             </p>
-            <p class="text-lg mb-8 leading-relaxed text-actti-dark/80">
+            <p
+              class="text-lg mb-8 leading-relaxed text-actti-dark/80 font-light"
+            >
               Nosso propósito é simples: viabilizar o projeto do cliente com
               responsabilidade, eficiência e transparência. Do brilho nos olhos
               na assinatura do contrato até a entrega final.
@@ -329,10 +338,12 @@
 
     <section id="servicos" class="py-20 sm:py-28 bg-actti-dark">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <h2 class="text-4xl font-bold mb-4 text-center text-actti-primary">
+        <h2
+          class="text-4xl font-mono font-bold mb-4 text-center text-actti-primary"
+        >
           NOSSA ATUAÇÃO
         </h2>
-        <p class="text-xl text-white text-center mb-16">
+        <p class="text-xl text-white text-center mb-16 font-light">
           Soluções que podem ser contratadas de forma independente ou integrada.
         </p>
 
@@ -343,14 +354,14 @@
             <div class="text-actti-primary mb-4">
               <i data-lucide="hard-hat" class="w-10 h-10"></i>
             </div>
-            <h3 class="text-2xl font-bold mb-4 text-actti-light">
+            <h3 class="text-2xl font-mono font-bold mb-4 text-actti-light">
               01. Obras & Retrofit
             </h3>
-            <p class="text-white mb-4 leading-relaxed">
+            <p class="text-white mb-4 leading-relaxed font-light">
               Execução de obras civis completas, reformas estruturais, retrofit,
               ampliações e adequações técnicas.
             </p>
-            <ul class="text-sm text-white list-disc ml-4 space-y-1">
+            <ul class="text-sm text-white list-disc ml-4 space-y-1 font-light">
               <li>Cumprimento de prazos.</li>
               <li>Controle de Cronograma (CPM).</li>
               <li>Planos de Qualidade em Obra.</li>
@@ -363,14 +374,14 @@
             <div class="text-actti-primary mb-4">
               <i data-lucide="combine" class="w-10 h-10"></i>
             </div>
-            <h3 class="text-2xl font-bold mb-4 text-actti-light">
+            <h3 class="text-2xl font-mono font-bold mb-4 text-actti-light">
               02. Facilities
             </h3>
-            <p class="text-white mb-4 leading-relaxed">
+            <p class="text-white mb-4 leading-relaxed font-light">
               Gestão integrada de serviços prediais: limpeza, conservação, apoio
               técnico e logística de pequenas obras.
             </p>
-            <ul class="text-sm text-white list-disc ml-4 space-y-1">
+            <ul class="text-sm text-white list-disc ml-4 space-y-1 font-light">
               <li>Centralização da gestão operacional.</li>
               <li>Formação de *squads* especializados.</li>
               <li>Coordenação via painel de indicadores.</li>
@@ -383,14 +394,14 @@
             <div class="text-actti-primary mb-4">
               <i data-lucide="settings" class="w-10 h-10"></i>
             </div>
-            <h3 class="text-2xl font-bold mb-4 text-actti-light">
+            <h3 class="text-2xl font-mono font-bold mb-4 text-actti-light">
               03. Manutenção
             </h3>
-            <p class="text-white mb-4 leading-relaxed">
+            <p class="text-white mb-4 leading-relaxed font-light">
               Serviços de manutenção preventiva, corretiva e emergencial para
               instalações prediais e industriais (24/7).
             </p>
-            <ul class="text-sm text-white list-disc ml-4 space-y-1">
+            <ul class="text-sm text-white list-disc ml-4 space-y-1 font-light">
               <li>Elétrica, Hidráulica e Civil.</li>
               <li>Ar Condicionado e Combate a Incêndio.</li>
               <li>Serralheria, Marcenaria e Pintura.</li>
@@ -402,7 +413,9 @@
 
     <section id="diferenciais" class="py-20 sm:py-28 bg-actti-light">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <h2 class="text-4xl font-bold mb-16 text-center text-actti-dark">
+        <h2
+          class="text-4xl font-mono font-bold mb-16 text-center text-actti-dark"
+        >
           POR QUE ESCOLHER A ACTTI?
         </h2>
 
@@ -411,10 +424,10 @@
             class="p-6 rounded-lg bg-white shadow-md border-t-2 border-actti-primary flex flex-col items-start transition duration-300 transform hover:scale-[1.02] hover:shadow-xl"
           >
             <i data-lucide="layers" class="w-8 h-8 text-actti-primary mb-3"></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Atuação Multidisciplinar
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Equipe completa de engenharia, arquitetura e segurança do
               trabalho.
             </p>
@@ -424,10 +437,10 @@
             class="p-6 rounded-lg bg-white shadow-md border-t-2 border-actti-primary flex flex-col items-start transition duration-300 transform hover:scale-[1.02] hover:shadow-xl"
           >
             <i data-lucide="eye" class="w-8 h-8 text-actti-primary mb-3"></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Acompanhamento em Tempo Real
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Relatórios com fotos e cronogramas para total transparência.
             </p>
           </div>
@@ -439,10 +452,10 @@
               data-lucide="check-square"
               class="w-8 h-8 text-actti-primary mb-3"
             ></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Soluções Turn-Key
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Entrega completa com responsabilidade técnica (ART, documentação e
               garantias).
             </p>
@@ -455,10 +468,10 @@
               data-lucide="dollar-sign"
               class="w-8 h-8 text-actti-primary mb-3"
             ></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Previsibilidade Financeira
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Transparência financeira e cumprimento rigoroso de prazos.
             </p>
           </div>
@@ -467,10 +480,10 @@
             class="p-6 rounded-lg bg-white shadow-md border-t-2 border-actti-primary flex flex-col items-start transition duration-300 transform hover:scale-[1.02] hover:shadow-xl"
           >
             <i data-lucide="lock" class="w-8 h-8 text-actti-primary mb-3"></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Compliance e Segurança
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Foco em normativas (NRs, acessibilidade) e mitigação de riscos.
             </p>
           </div>
@@ -482,10 +495,10 @@
               data-lucide="calendar"
               class="w-8 h-8 text-actti-primary mb-3"
             ></i>
-            <h3 class="text-xl font-semibold mb-2 text-actti-dark">
+            <h3 class="text-xl font-mono font-semibold mb-2 text-actti-dark">
               Pós-Obra Completo
             </h3>
-            <p class="text-actti-dark/70">
+            <p class="text-actti-dark/70 font-light">
               Suporte técnico, manuais de operação e manutenção preventiva.
             </p>
           </div>
@@ -498,10 +511,12 @@
       class="py-20 sm:py-28 bg-actti-dark text-actti-light"
     >
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <h2 class="text-4xl font-bold mb-4 text-center text-actti-primary">
+        <h2
+          class="text-4xl font-mono font-bold mb-4 text-center text-actti-primary"
+        >
           CASES E RESULTADOS
         </h2>
-        <p class="text-xl text-actti-light/80 text-center mb-16">
+        <p class="text-xl text-actti-light/80 text-center mb-16 font-light">
           Mais do que falar, mostramos os resultados que já entregamos.
         </p>
 
@@ -512,11 +527,11 @@
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
             <p
-              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+              class="text-3xl sm:text-4xl font-mono font-bold text-actti-primary"
             >
               +180.000 M²
             </p>
-            <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
+            <p class="text-sm sm:text-lg text-actti-light/70 mt-2 font-light">
               Áreas construídas e reformadas
             </p>
           </div>
@@ -525,11 +540,11 @@
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
             <p
-              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+              class="text-3xl sm:text-4xl font-mono font-bold text-actti-primary"
             >
               95%
             </p>
-            <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
+            <p class="text-sm sm:text-lg text-actti-light/70 mt-2 font-light">
               Cumprimento de prazos
             </p>
           </div>
@@ -538,11 +553,11 @@
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
             <p
-              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+              class="text-3xl sm:text-4xl font-mono font-bold text-actti-primary"
             >
               +35
             </p>
-            <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
+            <p class="text-sm sm:text-lg text-actti-light/70 mt-2 font-light">
               Obras corporativas concluídas
             </p>
           </div>
@@ -551,18 +566,20 @@
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
             <p
-              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+              class="text-3xl sm:text-4xl font-mono font-bold text-actti-primary"
             >
               92%
             </p>
-            <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
+            <p class="text-sm sm:text-lg text-actti-light/70 mt-2 font-light">
               Satisfação do Cliente
             </p>
           </div>
         </div>
 
         <div class="mb-16">
-          <h3 class="text-2xl font-semibold text-center text-actti-light mb-8">
+          <h3
+            class="text-2xl font-mono font-semibold text-center text-actti-light mb-8"
+          >
             Marcas que Confiam em Nós
           </h3>
           <div
@@ -616,8 +633,8 @@
       <div
         class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl text-center text-actti-light"
       >
-        <h3 class="text-3xl font-bold mb-2">Destaque de Agilidade</h3>
-        <p class="text-xl">
+        <h3 class="text-3xl font-mono font-bold mb-2">Destaque de Agilidade</h3>
+        <p class="text-xl font-light">
           Retrofit do escritório corporativo Cinemark (750 m²) entregue em
           apenas 40 dias.
         </p>
@@ -626,7 +643,9 @@
 
     <section id="contato" class="py-20 sm:py-28 bg-actti-light">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-        <h2 class="text-4xl font-bold mb-12 text-center text-actti-dark">
+        <h2
+          class="text-4xl font-mono font-bold mb-12 text-center text-actti-dark"
+        >
           VAMOS TRABALHAR JUNTOS?
         </h2>
 
@@ -634,7 +653,7 @@
           <div
             class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-actti-primary"
           >
-            <h3 class="text-2xl font-semibold mb-6 text-actti-dark">
+            <h3 class="text-2xl font-mono font-semibold mb-6 text-actti-dark">
               Envie sua mensagem
             </h3>
             <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
@@ -684,7 +703,9 @@
           </div>
 
           <div class="p-8 bg-actti-dark rounded-xl shadow-lg">
-            <h3 class="text-2xl font-semibold mb-6 text-actti-primary">
+            <h3
+              class="text-2xl font-mono font-semibold mb-6 text-actti-primary"
+            >
               Nosso Contato
             </h3>
 
