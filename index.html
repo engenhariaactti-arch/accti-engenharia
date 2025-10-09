@@ -4,111 +4,156 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Actti Engenharia | Obras, Manutenção e Facilities</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Mantém suas cores customizadas
+              "actti-primary": "#a98f61",
+              "actti-dark": "#121212",
+              "actti-light": "#e8e8e4",
+            },
+            fontFamily: {
+              // Usa o nome definido no @font-face abaixo
+              sans: ["Archivo Variable", "sans-serif"],
+              mono: ["Space Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
     <style>
-                  /* Configuração da Fonte Inter (Recomendada pelo Tailwind) */
-                  :root {
-                    font-family: "Inter", sans-serif;
-                  }
+      /* 1. NOVO BLOCO: CARREGAMENTO DOS ARQUIVOS DE FONTE LOCAIS (@font-face) */
+      /* Archivo Variable (Principal) */
+      @font-face {
+        font-family: "Archivo Variable";
+        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
+        src: url("assets/fonts/Archivo-VariableFont_wdth,wght.ttf")
+          format("truetype-variations");
+        font-weight: 100 900;
+        font-style: normal;
+      }
 
-                  /* 🎨 NOVAS CORES ACTTI */
-                  .bg-actti-primary {
-                    background-color: #a98f61;
-                  }
-                  .text-actti-primary {
-                    color: #a98f61;
-                  }
-                  .border-actti-primary {
-                    border-color: #a98f61;
-                  }
+      /* Space Mono (Monospace/Numérico) */
+      @font-face {
+        font-family: "Space Mono";
+        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
+        src: url("assets/fonts/SpaceMono-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Space Mono";
+        /* CORRIGIDO: O caminho foi simplificado para apontar diretamente para a pasta 'assets/fonts/' */
+        src: url("assets/fonts/SpaceMono-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      /* ---------------------------------------------------------------------- */
 
-                  .bg-actti-dark {
-                    background-color: #121212;
-                  }
-                  .text-actti-dark {
-                    color: #121212;
-                  }
+      /* 🎨 NOVAS CORES ACTTI (Mantido) */
+      .bg-actti-primary {
+        background-color: #a98f61;
+      }
+      .text-actti-primary {
+        color: #a98f61;
+      }
+      .border-actti-primary {
+        border-color: #a98f61;
+      }
 
-                  .bg-actti-light {
-                    background-color: #e8e8e4;
-                  }
-                  .text-actti-light {
-                    color: #e8e8e4;
-                  }
+      .bg-actti-dark {
+        background-color: #121212;
+      }
+      .text-actti-dark {
+        color: #121212;
+      }
 
-                  /* Estilo da Seção Hero (Fundo e Overlay) */
-                  #hero-section {
-                    background-image: url("assets/images/hero_background.webp");
-                    background-size: cover;
-                    background-position: center;
-                    position: relative;
-                  }
+      .bg-actti-light {
+        background-color: #e8e8e4;
+      }
+      .text-actti-light {
+        color: #e8e8e4;
+      }
 
-                  #hero-overlay {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    background-color: rgba(
-                      18,
-                      18,
-                      18,
-                      0.85
-                    ); /* 85% de opacidade do novo dark */
-                  }
+      /* Estilo da Seção Hero (Fundo e Overlay) */
+      #hero-section {
+        background-image: url("assets/images/hero_background.webp");
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
 
-                  #quem-somos {
-                    background-image: url("assets/images/construcao-white.jpg");
-                    background-repeat: repeat;
-                    background-attachment: fixed;
-                  }
+      #hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(
+          18,
+          18,
+          18,
+          0.85
+        ); /* 85% de opacidade do novo dark */
+      }
 
-                  /* Estilo para Logos de Clientes (Filtro para cor branca no fundo escuro) */
-                  .opacity-70 img {
-                    filter: brightness(0) invert(1) grayscale(100%);
-                    transition: filter 0.3s ease;
-                  }
-                  .opacity-70 img:hover {
-                    filter: none;
-                    opacity: 1;
-                  }
+      #quem-somos {
+        background-image: url("assets/images/construcao-white.jpg");
+        background-repeat: repeat;
+        background-attachment: fixed;
+      }
 
-                  /* Estilo para o Header Fixo (Controlado por JS) */
-                  .header-scrolled {
-                    background-color: #121212; /* Novo Dark */
-                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                  }
+      /* Estilo para Logos de Clientes (Filtro para cor branca no fundo escuro) */
+      .opacity-70 img {
+        filter: brightness(0) invert(1) grayscale(100%);
+        transition: filter 0.3s ease;
+      }
+      .opacity-70 img:hover {
+        filter: none;
+        opacity: 1;
+      }
 
-                  /* Animação de Scroll */
-                  html {
-                    scroll-behavior: smooth;
-                  }
-                  #agilidade-highlight {
-                background-image: url("assets/images/cinemark.png");
-                background-repeat: no-repeat; /* CORRIGIDO: Não repete a imagem */
-                background-attachment: fixed;
-                background-size: cover; /* NOVO: Faz a imagem preencher toda a área */
-                background-position: center; /* NOVO: Centraliza a imagem no container */
-                position: relative;
+      /* Estilo para o Header Fixo (Controlado por JS) */
+      .header-scrolled {
+        background-color: #121212; /* Novo Dark */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
 
-                  #agilidade-overlay {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    bottom: 0;
-                    /* Cor #A98F61 (actti-primary) com 50% de opacidade */
-                    background-color: rgba(169, 143, 97, 0.7);
-                  }
-                  .hover\:glow-primary:hover {
+      /* Animação de Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+      #agilidade-highlight {
+        background-image: url("assets/images/cinemark.png");
+        background-repeat: no-repeat; /* CORRIGIDO: Não repete a imagem */
+        background-attachment: fixed;
+        background-size: cover; /* NOVO: Faz a imagem preencher toda a área */
+        background-position: center; /* NOVO: Centraliza a imagem no container */
+        position: relative;
+      }
+
+      #agilidade-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* Cor #A98F61 (actti-primary) com 50% de opacidade */
+        background-color: rgba(169, 143, 97, 0.7);
+      }
+      .hover\:glow-primary:hover {
         /* box-shadow usando actti-primary (#A98F61) para simular o brilho */
         box-shadow: 0 0 30px rgba(169, 143, 97, 0.7);
       }
     </style>
   </head>
-  <body class="bg-actti-light text-actti-dark">
+  <body class="bg-actti-light text-actti-dark font-sans">
     <header
       id="main-header"
       class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
@@ -457,7 +502,9 @@
           <div
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
-            <p class="text-3xl sm:text-4xl font-bold text-actti-primary">
+            <p
+              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+            >
               +180.000 M²
             </p>
             <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
@@ -468,7 +515,11 @@
           <div
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
-            <p class="text-3xl sm:text-4xl font-bold text-actti-primary">95%</p>
+            <p
+              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+            >
+              95%
+            </p>
             <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
               Cumprimento de prazos
             </p>
@@ -477,7 +528,11 @@
           <div
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
-            <p class="text-3xl sm:text-4xl font-bold text-actti-primary">+35</p>
+            <p
+              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+            >
+              +35
+            </p>
             <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
               Obras corporativas concluídas
             </p>
@@ -486,7 +541,11 @@
           <div
             class="p-6 bg-white/5 rounded-xl transition duration-300 transform hover:scale-[1.03] hover:glow-primary"
           >
-            <p class="text-3xl sm:text-4xl font-bold text-actti-primary">92%</p>
+            <p
+              class="text-3xl sm:text-4xl font-bold text-actti-primary font-mono"
+            >
+              92%
+            </p>
             <p class="text-sm sm:text-lg text-actti-light/70 mt-2">
               Satisfação do Cliente
             </p>
@@ -742,8 +801,6 @@
         });
 
       // 4. Fechar Menu Mobile ao clicar em um link (para âncoras)
-      // Nota: Os links do menu móvel (agora WhatsApp) não precisam mais deste JS para fechar o menu,
-      // mas os outros links (Quem Somos, Serviços, Portfólio) ainda precisam.
       document.querySelectorAll("#mobile-menu a").forEach((link) => {
         // Fecha o menu apenas se não for um link externo (como o WhatsApp)
         if (!link.href.startsWith("http")) {
@@ -753,7 +810,7 @@
         }
       });
 
-      // 5. NOVO: Envio de Formulário via WhatsApp (SUBSTITUÍDO)
+      // 5. Envio de Formulário via WhatsApp
       function handleFormSubmit(event) {
         event.preventDefault(); // Impede o envio padrão do formulário
 
